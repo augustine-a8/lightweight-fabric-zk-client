@@ -1,0 +1,9 @@
+venv
+node_modules
+*_js
+*.json
+*.ptau
+VerifyMultiMerklePath.*
+witness.wtns
+*.csv
+*.zkey
