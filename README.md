@@ -6,7 +6,7 @@ This project derives a zk-proof from Fabric block data, checks the resulting Mer
 
 The pipeline currently performs the following steps:
 
-1. Reads a serialized Fabric block from `block10.pb`
+1. Reads a serialized Fabric block
 2. Builds a Poseidon-based Merkle tree from the relevant transaction data
 3. Extracts the target leaves and sibling paths required for the proof
 4. Converts the proof data to the Circom input format
@@ -46,8 +46,23 @@ If you do need a newer protobuf runtime, keep it within the version range compat
 
 ### Node dependencies
 
+Install the JavaScript tooling required by the proof stack:
+
 ```bash
 npm install
+npm install --save-dev snarkjs
+```
+
+### RAPIDSNARK requirement
+
+This project also expects a RAPIDSNARK binary available in the environment for witness verification and proof handling. Install it according to the platform instructions for your machine, and ensure the `rapidsnark` executable is available on your `PATH`.
+
+Example:
+
+```bash
+# install RAPIDSNARK from the project instructions for your OS
+# then verify it is available
+rapidsnark --help
 ```
 
 ## Run the full pipeline
