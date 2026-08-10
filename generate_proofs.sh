@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-source venv/bin/activate
+source .venv/bin/activate
 
 echo "🚀 Starting zk-proof generation pipeline..."
 
@@ -10,9 +10,7 @@ BATCH_SIZE=32
 CSV_FILE="proof_timings.csv"
 TIMESTAMP=$(date +"%Y-%m-%d_%H-%M-%S")
 
-if [ ! -f "$CSV_FILE" ]; then
-    echo "timestamp,batch_size,witness_time_s,proof_time_s,total_time_s" > "$CSV_FILE"
-fi
+echo "timestamp,batch_size,witness_time_s,proof_time_s,total_time_s" > "$CSV_FILE"
 
 TOTAL_START=$(date +%s.%N)
 
@@ -26,12 +24,10 @@ CONVERT_START=$(date +%s.%N)
 node src/convert_to_circom.js
 CONVERT_TIME=$(echo "$(date +%s.%N) - $CONVERT_START" | bc)
 
-if [ ! -f "VerifyMultiMerklePath.r1cs" ] || [ circuit/VerifyMultiMerklePath.circom -nt VerifyMultiMerklePath.r1cs ]; then
-    echo "Compiling circuit..."
-    circom circuit/VerifyMultiMerklePath.circom \
-      --r1cs --wasm --sym --O1 -p bn128 \
-      -l ./node_modules/circomlib/circuits
-fi
+echo "Compiling circuit..."
+circom circuit/VerifyMultiMerklePath.circom \
+  --r1cs --wasm --sym --O1 -p bn128 \
+  -l ./node_modules/circomlib/circuits
 
 echo "Generating witness..."
 WITNESS_START=$(date +%s.%N)
@@ -40,14 +36,12 @@ node generate_witness.js VerifyMultiMerklePath.wasm ../circom_input.json ../witn
 cd ..
 WITNESS_TIME=$(echo "$(date +%s.%N) - $WITNESS_START" | bc)
 
-if [ ! -f "circuit_final.zkey" ]; then
-    echo "Generating proving key (this may take time)..."
-    snarkjs groth16 setup VerifyMultiMerklePath.r1cs pot20_final.ptau circuit_final.zkey
-fi
+echo "Generating proving key..."
+snarkjs groth16 setup VerifyMultiMerklePath.r1cs /home/logos/Documents/MPhil_Research_Code/pot20_final.ptau circuit_final.zkey
 
 echo "Generating zk-proof with rapidsnark..."
 PROOF_START=$(date +%s.%N)
-time ~/github.com/augustine-a8/rapidsnark-linux-x86_64-v0.0.8/bin/prover \
+time rapidsnark_prover \
     circuit_final.zkey \
     witness.wtns \
     proof.json \

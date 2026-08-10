@@ -1,9 +1,47 @@
-venv
-node_modules
-*_js
-*.json
+.venv/
+venv/
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.csr
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+node_modules/
+cache/
+artifacts/
+
+# Keep Solidity source files for the project, but ignore generated build artifacts.
+contracts/*.json
+contracts/*.bin
+contracts/*.abi
+
+# Generated zk proof and setup artifacts
+*_js/
 *.ptau
-VerifyMultiMerklePath.*
-witness.wtns
-*.csv
 *.zkey
+*.r1cs
+*.sym
+*.wasm
+witness.wtns
+proof.json
+public.json
+multi_proof.json
+circom_input.json
+circuit_final.zkey
+proof_timings.csv
+verification_timings.csv
+
+# Local data and editor clutter
+.DS_Store
+
+# Do not commit generated Node/Hardhat caches
+*.tsbuildinfo
+
+# Keep the actual project source files and config tracked.
+!contracts/Verifier.sol
+!contracts/VerifierGasWrapper.sol
+!hardhat.config.js
+!package*.json
