@@ -37,7 +37,8 @@ cd ..
 WITNESS_TIME=$(echo "$(date +%s.%N) - $WITNESS_START" | bc)
 
 echo "Generating proving key..."
-snarkjs groth16 setup VerifyMultiMerklePath.r1cs /home/logos/Documents/MPhil_Research_Code/pot20_final.ptau circuit_final.zkey
+# Replace this placeholder with the path to your own pre-generated PTAU file, e.g. ./pot20_final.ptau
+snarkjs groth16 setup VerifyMultiMerklePath.r1cs ./pot20_final.ptau circuit_final.zkey
 
 echo "Generating zk-proof with rapidsnark..."
 PROOF_START=$(date +%s.%N)
